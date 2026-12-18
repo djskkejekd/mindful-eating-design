@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mindful Eating 디자인 토큰 — 자동 생성 파일입니다. 직접 고치지 말고 tokens/tokens.json 을 고친 뒤 npm run build 하세요. -->
+<resources>
+    <color name="me_diet_vegan_ink">#FF1E6B3A</color>
+    <color name="me_diet_vegan_tint">#FFE4F3E8</color>
+    <color name="me_allergen_dairy_ink">#FF8A4B00</color>
+    <color name="me_allergen_dairy_tint">#FFFDF0D8</color>
+    <color name="me_allergen_gluten_ink">#FF6E4317</color>
+    <color name="me_allergen_gluten_tint">#FFF5EBDD</color>
+    <color name="me_allergen_nut_ink">#FF9A3A0E</color>
+    <color name="me_allergen_nut_tint">#FFFDE8DB</color>
+    <color name="me_allergen_shell_ink">#FFA3213A</color>
+    <color name="me_allergen_shell_tint">#FFFDE5EA</color>
+    <color name="me_allergen_egg_ink">#FF6B5200</color>
+    <color name="me_allergen_egg_tint">#FFFFF4C7</color>
+    <color name="me_allergen_soy_ink">#FF7D2A5C</color>
+    <color name="me_allergen_soy_tint">#FFF8E5F0</color>
+    <color name="me_status_ok_ink">#FF1D3A9E</color>
+    <color name="me_status_ok_tint">#FFE8EEFF</color>
+    <color name="me_status_warn_ink">#FF7A4F00</color>
+    <color name="me_status_warn_tint">#FFFFF1CC</color>
+    <color name="me_status_no_ink">#FFA1221B</color>
+    <color name="me_status_no_tint">#FFFDE7E6</color>
+    <color name="me_brand_action_ink">#FF2449C4</color>
+    <color name="me_brand_action_tint">#FFF1F4FF</color>
+    <color name="me_neutral_ink">#FF16201B</color>
+    <color name="me_neutral_sub">#FF56635C</color>
+    <color name="me_neutral_line">#FFD6DDD9</color>
+    <color name="me_neutral_surface">#FFF3F6F4</color>
+    <color name="me_neutral_white">#FFFFFFFF</color>
+    <color name="me_mascot_leaf">#FF5AA65C</color>
+    <color name="me_mascot_line">#FF3D7F42</color>
+    <color name="me_mascot_body">#FFD7ECC1</color>
+    <color name="me_mascot_blush">#FFF4A3A0</color>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mindful Eating 디자인 토큰 — 자동 생성 파일입니다. 직접 고치지 말고 tokens/tokens.json 을 고친 뒤 npm run build 하세요. -->
+<resources>
+    <dimen name="me_radius_chip">8dp</dimen>
+    <dimen name="me_radius_tile">14dp</dimen>
+    <dimen name="me_radius_button">14dp</dimen>
+    <dimen name="me_radius_bubble">16dp</dimen>
+    <dimen name="me_radius_card">18dp</dimen>
+    <dimen name="me_radius_sheet">24dp</dimen>
+    <dimen name="me_radius_pill">999dp</dimen>
+    <dimen name="me_space_xs">4dp</dimen>
+    <dimen name="me_space_sm">8dp</dimen>
+    <dimen name="me_space_md">12dp</dimen>
+    <dimen name="me_space_lg">16dp</dimen>
+    <dimen name="me_space_xl">24dp</dimen>
+    <dimen name="me_size_touch">44dp</dimen>
+    <dimen name="me_size_button">48dp</dimen>
+    <dimen name="me_size_chip">30dp</dimen>
+    <dimen name="me_size_icon">20dp</dimen>
+    <dimen name="me_size_icon_sm">16dp</dimen>
+    <dimen name="me_font_caption">12sp</dimen>
+    <dimen name="me_font_label">13sp</dimen>
+    <dimen name="me_font_body">14sp</dimen>
+    <dimen name="me_font_button">15sp</dimen>
+    <dimen name="me_font_title">18sp</dimen>
+    <dimen name="me_font_display">24sp</dimen>
+</resources>

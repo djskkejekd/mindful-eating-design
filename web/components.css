@@ -1,0 +1,83 @@
+/* Mindful Eating 웹 컴포넌트 스타일 — dist/web/tokens.css 를 먼저 불러온 뒤 쓰세요.
+   예시 마크업은 web/example.html 에 있습니다. */
+
+/* ---------- 조건 칩 ---------- */
+.me-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: var(--me-size-chip); padding: 0 9px;
+  border-radius: var(--me-radius-chip); border: 1.5px solid transparent;
+  font: 700 var(--me-font-label)/1 var(--me-font-family);
+  white-space: nowrap;
+  background: var(--chip-tint); color: var(--chip-ink);
+  transition: transform var(--me-motion-base) var(--me-motion-ease);
+}
+.me-chip svg { width: var(--me-size-icon-sm); height: var(--me-size-icon-sm); flex: none; }
+.me-chip[aria-pressed="true"], .me-chip.is-selected { background: var(--chip-ink); color: var(--me-neutral-white); }
+.me-chip:active { transform: scale(.96); }
+
+/* 포함 조건(식단) */
+.me-chip--vegan  { --chip-ink: var(--me-diet-vegan-ink);  --chip-tint: var(--me-diet-vegan-tint); }
+/* 제외 조건(알레르기) */
+.me-chip--dairy  { --chip-ink: var(--me-allergen-dairy-ink);  --chip-tint: var(--me-allergen-dairy-tint); }
+.me-chip--gluten { --chip-ink: var(--me-allergen-gluten-ink); --chip-tint: var(--me-allergen-gluten-tint); }
+.me-chip--nut    { --chip-ink: var(--me-allergen-nut-ink);    --chip-tint: var(--me-allergen-nut-tint); }
+.me-chip--shell  { --chip-ink: var(--me-allergen-shell-ink);  --chip-tint: var(--me-allergen-shell-tint); }
+.me-chip--egg    { --chip-ink: var(--me-allergen-egg-ink);    --chip-tint: var(--me-allergen-egg-tint); }
+.me-chip--soy    { --chip-ink: var(--me-allergen-soy-ink);    --chip-tint: var(--me-allergen-soy-tint); }
+
+/* 제외 표시: 아이콘 위 사선 + 라벨 “○○ 없음” (색에만 의존하지 않기) */
+.me-chip--exclude .me-chip__icon { position: relative; display: inline-flex; }
+.me-chip--exclude .me-chip__icon::after {
+  content: ""; position: absolute; left: -1px; right: -1px; top: 50%;
+  border-top: 2px solid currentColor; transform: rotate(-45deg);
+}
+
+/* 복합 조건 묶음: 칩 사이 “+” */
+.me-combo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.me-combo__plus { font-weight: 800; font-size: var(--me-font-label); color: var(--me-neutral-sub); }
+
+/* ---------- 판정 배지 ---------- */
+.me-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px 3px 6px; border-radius: var(--me-radius-pill);
+  font: 800 var(--me-font-caption)/1.3 var(--me-font-family); white-space: nowrap;
+}
+.me-badge svg { width: var(--me-size-icon-sm); height: var(--me-size-icon-sm); }
+.me-badge--ok   { background: var(--me-status-ok-tint);   color: var(--me-status-ok-ink); }
+.me-badge--warn { background: var(--me-status-warn-tint); color: var(--me-status-warn-ink); }
+.me-badge--no   { background: var(--me-status-no-tint);   color: var(--me-status-no-ink); }
+
+/* ---------- 큰 탐색 카드 ---------- */
+.me-card {
+  position: relative; overflow: hidden;
+  min-height: 118px; padding: 14px; border-radius: var(--me-radius-card);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  font-family: var(--me-font-family);
+}
+.me-card__deco { position: absolute; right: -14px; bottom: -14px; width: 86px; height: 86px; opacity: .16; }
+
+/* ---------- 주 버튼 ---------- */
+.me-button {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: var(--me-size-button); border: 0; border-radius: var(--me-radius-button);
+  background: var(--me-brand-action-ink); color: var(--me-neutral-white);
+  font: 800 var(--me-font-button)/1 var(--me-font-family); cursor: pointer;
+}
+.me-button:focus-visible, .me-chip:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+
+/* ---------- AI 대화 (브로리) ---------- */
+.me-bubble { max-width: 88%; padding: 10px 12px; border-radius: var(--me-radius-bubble); font: 400 var(--me-font-body)/1.45 var(--me-font-family); }
+.me-bubble--me { margin-left: auto; background: var(--me-brand-action-ink); color: var(--me-neutral-white); border-bottom-right-radius: 4px; }
+.me-bubble--ai { background: var(--me-neutral-surface); color: var(--me-neutral-ink); border-bottom-left-radius: 4px; }
+.me-source { display: flex; gap: 6px; align-items: center; margin-top: 8px; padding: 5px 8px; border-radius: 8px; background: var(--me-neutral-surface); color: var(--me-neutral-sub); font-size: 11px; }
+.me-typing { display: inline-flex; gap: 4px; padding: 11px 12px; border-radius: var(--me-radius-bubble); background: var(--me-neutral-surface); }
+.me-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--me-brand-action-ink); opacity: .35; animation: me-typing 1.2s infinite; }
+.me-typing i:nth-child(2) { animation-delay: .2s; } .me-typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes me-typing { 30% { opacity: 1; transform: translateY(-3px); } }
+
+/* ---------- 바텀시트 ---------- */
+.me-sheet { background: var(--me-neutral-white); border-radius: var(--me-radius-sheet) var(--me-radius-sheet) 0 0; padding: 10px 16px 18px; box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
+.me-sheet::before { content: ""; display: block; width: 40px; height: 4px; margin: 0 auto 10px; border-radius: 2px; background: var(--me-neutral-line); }
+
+/* 동작 줄이기 설정 존중 */
+@media (prefers-reduced-motion: reduce) { .me-chip, .me-typing i { transition: none; animation: none; } }

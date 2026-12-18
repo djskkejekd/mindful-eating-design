@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindful Eating 컴포넌트 예시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../dist/web/tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  body { margin: 0; padding: 24px; font-family: var(--me-font-family); color: var(--me-neutral-ink); background: var(--me-neutral-white); }
+  main { max-width: 420px; margin: 0 auto; display: grid; gap: 24px; }
+  h1 { font-size: var(--me-font-display); margin: 0; }
+  h2 { font-size: var(--me-font-label); color: var(--me-neutral-sub); margin: 0 0 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .chat { display: grid; gap: 10px; }
+  .msg { display: flex; gap: 8px; align-items: flex-end; }
+  .msg img { width: 32px; height: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>컴포넌트 예시</h1>
+
+  <section>
+    <h2>복합 조건 묶음 (포함 + 제외)</h2>
+    <div class="me-combo">
+      <span class="me-chip me-chip--vegan"><img class="me-chip__icon" src="../assets/icons/leaf.svg" alt="" width="16" height="16">비건</span>
+      <span class="me-combo__plus">+</span>
+      <span class="me-chip me-chip--nut me-chip--exclude"><span class="me-chip__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10c0-3 4-5 8-5s8 2 8 5H4zM6 10c0 6 3 11 6 11s6-5 6-11M12 5V2"/></svg></span>견과류 없음</span>
+      <span class="me-combo__plus">+</span>
+      <span class="me-chip me-chip--shell me-chip--exclude"><span class="me-chip__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-8-2-14 3-13 9 1 4 4 6 7 5M19 5c1 4-2 7-6 8-3 1-4 4-1 6M19 5l2-2M8 18l-3 2"/></svg></span>갑각류 없음</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>알레르기 칩 — 누르면 선택 상태</h2>
+    <div class="row" id="allergens">
+      <button type="button" class="me-chip me-chip--dairy" aria-pressed="false">유제품</button>
+      <button type="button" class="me-chip me-chip--gluten" aria-pressed="false">글루텐</button>
+      <button type="button" class="me-chip me-chip--nut" aria-pressed="true">견과류</button>
+      <button type="button" class="me-chip me-chip--shell" aria-pressed="true">갑각류</button>
+      <button type="button" class="me-chip me-chip--egg" aria-pressed="false">달걀</button>
+      <button type="button" class="me-chip me-chip--soy" aria-pressed="false">대두</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>판정 배지</h2>
+    <div class="row">
+      <span class="me-badge me-badge--ok"><img src="../assets/icons/ok.svg" alt="" width="16" height="16">조건 3/3 일치</span>
+      <span class="me-badge me-badge--warn"><img src="../assets/icons/warn.svg" alt="" width="16" height="16">주의 · 2/3</span>
+      <span class="me-badge me-badge--no"><img src="../assets/icons/no.svg" alt="" width="16" height="16">불일치 · 1/3</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>큰 탐색 카드</h2>
+    <div class="grid">
+      <div class="me-card" style="background:var(--me-diet-vegan-ink);color:var(--me-neutral-white)"><b>비건</b><small>동물성 원료 0</small></div>
+      <div class="me-card" style="background:var(--me-status-ok-tint);color:var(--me-status-ok-ink)"><b>복합 조건</b><small>비건 + 견과류 없음</small></div>
+    </div>
+  </section>
+
+  <section class="chat">
+    <h2>AI 도우미 브로리</h2>
+    <div class="msg"><img src="../assets/mascot/brori-hi.svg" alt="브로리"><div class="me-bubble me-bubble--ai">원재료가 궁금한 상품을 물어보세요.</div></div>
+    <div class="me-bubble me-bubble--me">이 그래놀라 비건이야?</div>
+    <div class="msg"><img src="../assets/mascot/brori-warn.svg" alt="브로리"><div class="me-bubble me-bubble--ai"><span class="me-badge me-badge--warn">주의</span> 원재료에 벌꿀이 있어요.<div class="me-source">근거: A몰 원재료 표기 · 12/17 수집</div></div></div>
+    <div class="msg"><img src="../assets/mascot/brori-think.svg" alt="브로리"><div class="me-typing" aria-label="답변 생성 중"><i></i><i></i><i></i></div></div>
+  </section>
+
+  <button type="button" class="me-button">128개 상품 보기</button>
+  <p style="font-size:var(--me-font-caption);color:var(--me-neutral-sub)">상품명·몰 이름은 모두 가상의 예시입니다.</p>
+</main>
+<script>
+document.getElementById('allergens').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+});
+</script>
+</body>
+</html>

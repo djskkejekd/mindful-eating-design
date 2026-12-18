@@ -1,0 +1,22 @@
+{
+  "name": "@mindful-eating/design",
+  "version": "2.0.0",
+  "description": "Mindful Eating 앱 디자인 토큰(색·크기·모션), 아이콘, AI 도우미 브로리 SVG, 웹 컴포넌트 CSS",
+  "type": "module",
+  "private": true,
+  "main": "dist/js/tokens.js",
+  "types": "dist/js/tokens.ts",
+  "exports": {
+    ".": "./dist/js/tokens.js",
+    "./tokens.css": "./dist/web/tokens.css",
+    "./components.css": "./web/components.css",
+    "./tokens.json": "./tokens/tokens.json"
+  },
+  "files": ["dist", "web", "assets", "tokens"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "assets": "node scripts/export-assets.mjs",
+    "all": "node scripts/export-assets.mjs && node scripts/build.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
